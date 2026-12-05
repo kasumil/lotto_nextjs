@@ -12,7 +12,7 @@ ENV NODE_ENV=production
 ENV PORT=4100
 ENV NEXT_TELEMETRY_DISABLED=1
 # Runtime uses node directly. Build tools remain only in the builder stage.
-RUN apk upgrade --no-cache zlib libcrypto3 libssl3 \
+RUN apk upgrade --no-cache zlib libcrypto3 libssl3 busybox busybox-binsh ssl_client \
     && rm -rf /usr/local/lib/node_modules/npm /opt/yarn-* \
     && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/yarn /usr/local/bin/yarnpkg
 COPY --from=builder --chown=node:node /app/package.json ./package.json
